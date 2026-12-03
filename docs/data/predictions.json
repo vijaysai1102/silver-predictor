@@ -1,26 +1,26 @@
 {
   "latest_prediction": {
-    "predicted_close": 44.8161,
-    "ci_lower_80": 43.3481,
-    "ci_upper_80": 46.284,
-    "direction": "up",
-    "direction_prob": 0.5494,
+    "predicted_close": 45.917,
+    "ci_lower_80": 44.4016,
+    "ci_upper_80": 47.4325,
+    "direction": "down",
+    "direction_prob": 0.4516,
     "reasoning": "Quant-only mode: LLM orchestrator unavailable.",
     "agents_used": [],
     "agents_skipped": [
       "all"
     ],
-    "quant_anchor": 44.8161,
+    "quant_anchor": 45.917,
     "llm_adjusted": false,
     "weighted_signal": 0.0,
     "quant_only_mode": true,
-    "prediction_date": "2026-12-02",
-    "target_date": "2026-12-03",
-    "slv_predicted_close": 40.3536,
-    "slv_ci_lower_80": 39.0328,
-    "slv_ci_upper_80": 41.6745,
+    "prediction_date": "2026-12-03",
+    "target_date": "2026-12-04",
+    "slv_predicted_close": 41.383,
+    "slv_ci_lower_80": 40.0175,
+    "slv_ci_upper_80": 42.7486,
     "commentary": "Daily commentary unavailable.",
-    "one_liner": "Silver predicted up to $44.82.",
+    "one_liner": "Silver predicted down to $45.92.",
     "watch_list": []
   },
   "agent_signals": [
@@ -53,8 +53,8 @@
   "rolling_accuracy": {
     "n": 90,
     "directional_accuracy": 0.4333,
-    "MAE": 1.4709,
-    "RMSE": 1.8908,
+    "MAE": 1.467,
+    "RMSE": 1.8878,
     "ci_80_coverage": 0.7111
   },
   "backtest_metrics": {
@@ -73,6 +73,21 @@
   },
   "history": [
     {
+      "prediction_date": "2026-12-03",
+      "target_date": "2026-12-04",
+      "predicted_close": 45.917,
+      "ci_lower_80": 44.4016,
+      "ci_upper_80": 47.4325,
+      "direction": "down",
+      "direction_prob": 0.4516,
+      "quant_only_mode": 1,
+      "actual_close": null,
+      "slv_predicted_close": 41.383,
+      "slv_ci_lower_80": 40.0175,
+      "slv_ci_upper_80": 42.7486,
+      "slv_actual_close": null
+    },
+    {
       "prediction_date": "2026-12-02",
       "target_date": "2026-12-03",
       "predicted_close": 44.8161,
@@ -81,11 +96,11 @@
       "direction": "up",
       "direction_prob": 0.5494,
       "quant_only_mode": 1,
-      "actual_close": null,
+      "actual_close": 46.09000015258789,
       "slv_predicted_close": 40.3536,
       "slv_ci_lower_80": 39.0328,
       "slv_ci_upper_80": 41.6745,
-      "slv_actual_close": null
+      "slv_actual_close": 41.529998779296875
     },
     {
       "prediction_date": "2026-12-01",
@@ -1406,30 +1421,15 @@
       "slv_ci_lower_80": 49.6985,
       "slv_ci_upper_80": 53.103,
       "slv_actual_close": 53.5
-    },
-    {
-      "prediction_date": "2026-07-28",
-      "target_date": "2026-07-29",
-      "predicted_close": 56.93,
-      "ci_lower_80": 55.3926,
-      "ci_upper_80": 59.1558,
-      "direction": "down",
-      "direction_prob": 0.58,
-      "quant_only_mode": 0,
-      "actual_close": 58.55500030517578,
-      "slv_predicted_close": 51.6221,
-      "slv_ci_lower_80": 49.9221,
-      "slv_ci_upper_80": 53.322,
-      "slv_actual_close": 51.77000045776367
     }
   ],
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "run_metadata": {
     "quant_only": false,
     "agents_ok": 0,
     "agents_skipped": 5,
-    "silver_close": 44.64500045776367,
-    "slv_close": 40.16999816894531,
-    "elapsed_s": 837.2
+    "silver_close": 46.09000015258789,
+    "slv_close": 41.529998779296875,
+    "elapsed_s": 837.4
   }
 }
