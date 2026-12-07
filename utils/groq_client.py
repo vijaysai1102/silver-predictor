@@ -10,10 +10,13 @@ Enforces:
   - JSON output validation with retry on malformed JSON
   - Graceful skip: after max retries, returns status="skipped" — never raises
 
-Free-tier limits (Groq, verified 2025):
-  - llama-3.1-8b-instant:   ~6,000 TPM,  ~30 RPM  (specialist agents)
-  - llama-3.3-70b-versatile: ~6,000 TPM,  ~30 RPM  (orchestrator / reporter)
-  TPD (tokens per day) is generous; the per-minute window is the binding constraint.
+Models (Groq production list, December 2026):
+  - openai/gpt-oss-20b:  specialist agents (fast, inexpensive)
+  - openai/gpt-oss-120b: orchestrator / reporter (stronger reasoning)
+  Groq retired llama-3.1-8b-instant and llama-3.3-70b-versatile on 2026-08-16.
+  Override any assignment with GROQ_SPECIALIST_MODEL / GROQ_ORCHESTRATOR_MODEL /
+  GROQ_REPORTER_MODEL so the next retirement needs no code change.
+  The per-minute token window remains the binding constraint, so pacing stays conservative.
 """
 
 import os
@@ -27,9 +30,15 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 # ── Model assignments ─────────────────────────────────────────────────────────
-SPECIALIST_MODEL    = "llama-3.1-8b-instant"
-ORCHESTRATOR_MODEL  = "llama-3.3-70b-versatile"
-REPORTER_MODEL      = "llama-3.3-70b-versatile"
+SPECIALIST_MODEL    = os.environ.get("GROQ_SPECIALIST_MODEL", "openai/gpt-oss-20b")
+ORCHESTRATOR_MODEL  = os.environ.get("GROQ_ORCHESTRATOR_MODEL", "openai/gpt-oss-120b")
+REPORTER_MODEL      = os.environ.get("GROQ_REPORTER_MODEL", "openai/gpt-oss-120b")
+
+# Reasoning models spend completion tokens on hidden reasoning before the answer,
+# so they get low effort plus extra headroom or the visible JSON can come back empty.
+REASONING_MODEL_PREFIXES   = ("openai/gpt-oss",)
+REASONING_EFFORT           = "low"
+REASONING_TOKEN_ALLOWANCE  = 1_200
 
 # ── Rate-limit safety parameters ─────────────────────────────────────────────
 DEFAULT_INTER_CALL_PAUSE_S = 25       # seconds between calls (keeps TPM safe)
@@ -159,6 +168,9 @@ def call_groq(
                 "max_tokens":  max_tokens,
                 "temperature": 0.1,
             }
+            if _is_reasoning_model(model):
+                kwargs["reasoning_effort"] = REASONING_EFFORT
+                kwargs["max_tokens"] = max_tokens + REASONING_TOKEN_ALLOWANCE
             if expect_json:
                 kwargs["response_format"] = {"type": "json_object"}
 
@@ -188,6 +200,11 @@ def call_groq(
             exc_str = str(exc)
             last_error = exc_str
 
+            # ── Missing / retired model: retrying cannot help ──────────────────
+            if _is_missing_model_error(exc_str):
+                logger.error("[%s] Model %s is unavailable on Groq; skipping without retries", agent_name, model)
+                break
+
             # ── 429 handling ──────────────────────────────────────────────────
             retry_after = _parse_retry_after(exc)
             if retry_after:
@@ -208,10 +225,18 @@ def call_groq(
             time.sleep(sleep_s)
 
     # ── 5. All retries exhausted — graceful skip ──────────────────────────────
-    logger.error("[%s] All %d attempts failed. Skipping. Last error: %s", agent_name, MAX_RETRIES, last_error)
+    logger.error("[%s] Groq call failed. Skipping. Last error: %s", agent_name, last_error)
     result = {"status": "skipped", "agent": agent_name, "error": last_error}
     _in_memory_cache[cache_key] = result
     return result
+
+
+def _is_reasoning_model(model: str) -> bool:
+    return model.startswith(REASONING_MODEL_PREFIXES)
+
+
+def _is_missing_model_error(exc_str: str) -> bool:
+    return "model_not_found" in exc_str or "does not exist" in exc_str or "decommissioned" in exc_str
 
 
 def _parse_retry_after(exc: Exception) -> float | None:

@@ -227,6 +227,52 @@ def test_live_call():
         print(f"  WARN — live call returned {result['status']}: {result.get('error','')}")
 
 
+# ── Test 8: Reasoning models get low effort and room for hidden reasoning ────
+def test_reasoning_model_budget():
+    print("\n[TEST 8] Reasoning models get reasoning_effort and a larger token budget ...")
+    gc._in_memory_cache.clear()
+    sent = {}
+
+    def mock_create(**kwargs):
+        sent.update(kwargs)
+        return _make_mock_response('{"signal": 0.1}')
+
+    with patch.dict(os.environ, {"GROQ_API_KEY": "fake_key_for_test"}):
+        with patch("utils.groq_client._get_groq_client") as mock_client_fn:
+            mock_client = MagicMock()
+            mock_client.chat.completions.create.side_effect = mock_create
+            mock_client_fn.return_value = mock_client
+            with patch("utils.groq_client._sleep_for_tpm"):
+                result = gc.call_groq("reasoning_agent", "sys", "user", model="openai/gpt-oss-20b",
+                                      max_tokens=600, run_date="2099-01-08")
+    assert result["status"] == "ok", f"Expected ok, got {result}"
+    assert sent.get("reasoning_effort") == "low", f"Expected low reasoning effort, got {sent}"
+    assert sent["max_tokens"] > 600, f"Expected reasoning allowance on top of 600, got {sent['max_tokens']}"
+    print(f"  PASS — reasoning_effort=low, max_tokens={sent['max_tokens']}")
+
+
+# ── Test 9: A retired or unknown model is not retried ─────────────────────────
+def test_missing_model_not_retried():
+    print("\n[TEST 9] model_not_found fails fast instead of retrying ...")
+    gc._in_memory_cache.clear()
+    call_count = 0
+
+    def mock_create(**kwargs):
+        nonlocal call_count
+        call_count += 1
+        raise Exception("Error code: 404 - {'error': {'message': 'The model `old-model` does not exist', 'code': 'model_not_found'}}")
+
+    with patch.dict(os.environ, {"GROQ_API_KEY": "fake_key_for_test"}):
+        with patch("utils.groq_client._get_groq_client") as mock_client_fn:
+            mock_client = MagicMock()
+            mock_client.chat.completions.create.side_effect = mock_create
+            mock_client_fn.return_value = mock_client
+            with patch("utils.groq_client._sleep_for_tpm"), patch("time.sleep"):
+                result = gc.call_groq("missing_model_agent", "sys", "user", model="old-model", run_date="2099-01-09")
+    assert result["status"] == "skipped", f"Expected skipped, got {result}"
+    assert call_count == 1, f"Expected exactly 1 call for a missing model, got {call_count}"
+    print("  PASS — skipped after a single model_not_found response")
+
 # ── Run all tests ─────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("\n" + "=" * 60)
@@ -235,7 +281,8 @@ if __name__ == "__main__":
 
     failed = []
     for fn in [test_no_api_key, test_cache, test_json_retry, test_429_backoff,
-               test_graceful_skip, test_tpm_budget, test_live_call]:
+               test_graceful_skip, test_tpm_budget, test_reasoning_model_budget,
+               test_missing_model_not_retried, test_live_call]:
         try:
             fn()
         except AssertionError as e:

@@ -5,6 +5,11 @@ on:
     # Run Mon–Fri at 23:00 UTC (≈6 pm ET / after US market close)
     - cron: '0 23 * * 1-5'
   workflow_dispatch:    # allow manual trigger from GitHub Actions UI
+    inputs:
+      dry_run:
+        description: 'Run the full pipeline without writing predictions or committing (for verifying agents)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write       # needed to commit results back to the repo
@@ -37,12 +42,12 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python pipeline.py
+        run: python pipeline.py ${{ inputs.dry_run && '--dry-run' || '' }}
         # If the full pipeline fails, fall back to quant-only (never crash the job)
         continue-on-error: false
 
       - name: Fallback to quant-only if full pipeline failed
-        if: failure()
+        if: failure() && !inputs.dry_run
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -50,6 +55,7 @@ jobs:
 
       # ── 5. Commit results ─────────────────────────────────────────────────────
       - name: Commit predictions and site data
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

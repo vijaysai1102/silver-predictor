@@ -136,6 +136,8 @@ Rolling stats (last 90 days) are exported to `predictions.json` and displayed on
 - If any agent fails after retries, it is **skipped** — the pipeline continues.
 - If **all** LLM calls fail, the pipeline falls back to **quant-only mode** and still produces a prediction.
 - The site reads only committed static JSON — it never calls Groq and never breaks.
+- Models: specialists use `openai/gpt-oss-20b`; the orchestrator and reporter use `openai/gpt-oss-120b` (Groq retired the original Llama 3.1/3.3 models on 2026-08-16). Reasoning models run with low effort and extra token headroom, and a retired model fails fast instead of retrying.
+- To verify agents without touching published data, run the workflow manually with **dry_run** checked.
 
 ---
 
@@ -145,3 +147,6 @@ Rolling stats (last 90 days) are exported to `predictions.json` and displayed on
 |----------|----------|-------------|
 | `GROQ_API_KEY` | Recommended | Enables LLM agents; free at console.groq.com |
 | `FRED_API_KEY` | Optional | Enables real-rate/CPI features; free at fred.stlouisfed.org |
+| `GROQ_SPECIALIST_MODEL` | Optional | Overrides the specialist model (default `openai/gpt-oss-20b`) |
+| `GROQ_ORCHESTRATOR_MODEL` | Optional | Overrides the orchestrator model (default `openai/gpt-oss-120b`) |
+| `GROQ_REPORTER_MODEL` | Optional | Overrides the reporter model (default `openai/gpt-oss-120b`) |
