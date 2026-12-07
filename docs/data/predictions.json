@@ -1,60 +1,107 @@
 {
   "latest_prediction": {
-    "predicted_close": 45.7206,
-    "ci_lower_80": 44.204,
-    "ci_upper_80": 47.2372,
-    "direction": "down",
-    "direction_prob": 0.3888,
-    "reasoning": "Quant-only mode: LLM orchestrator unavailable.",
-    "agents_used": [],
-    "agents_skipped": [
-      "all"
+    "predicted_close": 46.02,
+    "ci_lower_80": 44.4663,
+    "ci_upper_80": 47.491,
+    "direction": "up",
+    "direction_prob": 0.52,
+    "reasoning": "The weighted average signal is slightly positive (+0.007) and most agents lean bullish, nudging the quant estimate upward. The adjusted close stays within the required 5% range of the model forecast.",
+    "agents_used": [
+      "PreciousMetalsAgent",
+      "DollarRatesAgent",
+      "IndustrialDemandAgent",
+      "MacroSentimentAgent",
+      "TechnicalAgent"
     ],
-    "quant_anchor": 45.7206,
-    "llm_adjusted": false,
-    "weighted_signal": 0.0,
-    "quant_only_mode": true,
-    "prediction_date": "2026-12-05",
-    "target_date": "2026-12-07",
-    "slv_predicted_close": 41.6958,
-    "slv_ci_lower_80": 40.324,
-    "slv_ci_upper_80": 43.0675,
-    "commentary": "Daily commentary unavailable.",
-    "one_liner": "Silver predicted down to $45.72.",
-    "watch_list": []
+    "agents_skipped": [],
+    "quant_anchor": 45.9786,
+    "llm_adjusted": true,
+    "weighted_signal": 0.007,
+    "quant_only_mode": false,
+    "prediction_date": "2026-12-07",
+    "target_date": "2026-12-08",
+    "slv_predicted_close": 41.6951,
+    "slv_ci_lower_80": 40.3233,
+    "slv_ci_upper_80": 43.0669,
+    "commentary": "Silver closed at $45.99 today and the model nudges tomorrow\u2019s price to $46.02, a modest uptick with a 52% chance of a rise. The signal is mixed: some agents see bullish industrial demand and risk\u2011off sentiment, while a strong dollar and technical weakness pull the outlook down. The 80% confidence band spans $44.47\u2011$47.49, underscoring the uncertainty.\n\nInvestors should remember that silver prices can swing sharply on news about the dollar, inflation expectations, and industrial activity. The prediction is not a guarantee, and market moves could easily push the price outside the forecast range.\n\nAs always, treat this as informational content, not financial advice, and be aware that silver is a volatile asset.",
+    "one_liner": "Silver may edge higher but remains volatile",
+    "watch_list": [
+      "Dollar strength and real\u2011rate moves",
+      "Industrial demand indicators such as copper prices",
+      "Gold\u2011silver ratio trends"
+    ]
   },
   "agent_signals": [
     {
-      "status": "skipped",
-      "agent": "PreciousMetalsAgent",
-      "error": "Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      "signal": 0.2,
+      "confidence": 0.65,
+      "predicted_direction": "up",
+      "rationale": "Gold/Silver ratio up and gold strong, but silver below 50\u2011MA suggests short\u2011term weakness.",
+      "key_numbers": {
+        "gold/silver_ratio": 82.8,
+        "gold_5d_return": 3.95,
+        "silver_vs_50ma": -12.99
+      },
+      "status": "ok",
+      "agent": "PreciousMetalsAgent"
     },
     {
-      "status": "skipped",
-      "agent": "DollarRatesAgent",
-      "error": "Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      "signal": -0.65,
+      "confidence": 0.78,
+      "predicted_direction": "down",
+      "rationale": "Strong dollar and rising real rates weigh on silver",
+      "key_numbers": {
+        "DXY": 104.92,
+        "Real10yr": 2.95
+      },
+      "status": "ok",
+      "agent": "DollarRatesAgent"
     },
     {
-      "status": "skipped",
-      "agent": "IndustrialDemandAgent",
-      "error": "Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      "signal": 0.6,
+      "confidence": 0.7,
+      "predicted_direction": "up",
+      "rationale": "Strong copper gains and industrial demand proxy indicate bullish silver next day.",
+      "key_numbers": {
+        "copper_5d_return": "+1.11%",
+        "copper_vs_20d_MA": "-3.52%",
+        "copper_silver_ratio": "-3.14%"
+      },
+      "status": "ok",
+      "agent": "IndustrialDemandAgent"
     },
     {
-      "status": "skipped",
-      "agent": "MacroSentimentAgent",
-      "error": "Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      "signal": 0.6,
+      "confidence": 0.7,
+      "predicted_direction": "up",
+      "rationale": "Risk\u2011off sentiment and higher breakeven inflation support a bullish move for silver.",
+      "key_numbers": {
+        "breakeven_inflation": "2.11%",
+        "sp500_vs_ma": "-3.49%",
+        "silver_vol": "3.70%"
+      },
+      "status": "ok",
+      "agent": "MacroSentimentAgent"
     },
     {
-      "status": "skipped",
-      "agent": "TechnicalAgent",
-      "error": "Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      "signal": -0.55,
+      "confidence": 0.6,
+      "predicted_direction": "down",
+      "rationale": "Silver is below key moving averages and shows a slight negative 1\u2011day return, indicating a bearish bias for the next day.",
+      "key_numbers": {
+        "RSI": 42.1,
+        "20MA_diff": -0.63,
+        "5day_return": 5.83
+      },
+      "status": "ok",
+      "agent": "TechnicalAgent"
     }
   ],
   "rolling_accuracy": {
     "n": 90,
-    "directional_accuracy": 0.4333,
-    "MAE": 1.4259,
-    "RMSE": 1.7967,
+    "directional_accuracy": 0.4222,
+    "MAE": 1.4267,
+    "RMSE": 1.8069,
     "ci_80_coverage": 0.7111
   },
   "backtest_metrics": {
@@ -73,6 +120,21 @@
   },
   "history": [
     {
+      "prediction_date": "2026-12-07",
+      "target_date": "2026-12-08",
+      "predicted_close": 46.02,
+      "ci_lower_80": 44.4663,
+      "ci_upper_80": 47.491,
+      "direction": "up",
+      "direction_prob": 0.52,
+      "quant_only_mode": 0,
+      "actual_close": null,
+      "slv_predicted_close": 41.6951,
+      "slv_ci_lower_80": 40.3233,
+      "slv_ci_upper_80": 43.0669,
+      "slv_actual_close": null
+    },
+    {
       "prediction_date": "2026-12-05",
       "target_date": "2026-12-07",
       "predicted_close": 45.7206,
@@ -81,11 +143,11 @@
       "direction": "down",
       "direction_prob": 0.3888,
       "quant_only_mode": 1,
-      "actual_close": null,
+      "actual_close": 45.994998931884766,
       "slv_predicted_close": 41.6958,
       "slv_ci_lower_80": 40.324,
       "slv_ci_upper_80": 43.0675,
-      "slv_actual_close": null
+      "slv_actual_close": 41.720001220703125
     },
     {
       "prediction_date": "2026-12-04",
@@ -96,11 +158,11 @@
       "direction": "down",
       "direction_prob": 0.3254,
       "quant_only_mode": 1,
-      "actual_close": null,
+      "actual_close": 45.994998931884766,
       "slv_predicted_close": 41.383,
       "slv_ci_lower_80": 40.0175,
       "slv_ci_upper_80": 42.7486,
-      "slv_actual_close": null
+      "slv_actual_close": 41.720001220703125
     },
     {
       "prediction_date": "2026-12-03",
@@ -1406,30 +1468,15 @@
       "slv_ci_lower_80": 50.5761,
       "slv_ci_upper_80": 54.026,
       "slv_actual_close": 53.84000015258789
-    },
-    {
-      "prediction_date": "2026-07-31",
-      "target_date": "2026-08-03",
-      "predicted_close": 57.41,
-      "ci_lower_80": 56.0123,
-      "ci_upper_80": 59.8117,
-      "direction": "down",
-      "direction_prob": 0.51,
-      "quant_only_mode": 0,
-      "actual_close": 58.3849983215332,
-      "slv_predicted_close": 51.9512,
-      "slv_ci_lower_80": 50.2296,
-      "slv_ci_upper_80": 53.6729,
-      "slv_actual_close": 52.459999084472656
     }
   ],
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-07",
   "run_metadata": {
     "quant_only": false,
-    "agents_ok": 0,
-    "agents_skipped": 5,
-    "silver_close": 46.12300109863281,
+    "agents_ok": 5,
+    "agents_skipped": 0,
+    "silver_close": 45.994998931884766,
     "slv_close": 41.720001220703125,
-    "elapsed_s": 837.8
+    "elapsed_s": 189.0
   }
 }
