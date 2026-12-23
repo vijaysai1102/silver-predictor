@@ -1,11 +1,11 @@
 {
   "latest_prediction": {
-    "predicted_close": 42.25,
-    "ci_lower_80": 40.9768,
-    "ci_upper_80": 43.754,
+    "predicted_close": 41.85,
+    "ci_lower_80": 40.5217,
+    "ci_upper_80": 43.2728,
     "direction": "down",
     "direction_prob": 0.55,
-    "reasoning": "The weighted average signal is slightly negative, and most agents (PreciousMetals, DollarRates, Technical) signal bearish pressure, outweighing the bullish cues. Adjusting the quant model's estimate modestly downward yields a plausible next\u2011day close.",
+    "reasoning": "The weighted average agent signal is slightly negative, indicating modest bearish pressure, while the quant model\u2019s up probability is only marginally above 50%. Adjusting the quant estimate down a bit yields a realistic near\u2011term price.",
     "agents_used": [
       "PreciousMetalsAgent",
       "DollarRatesAgent",
@@ -14,21 +14,21 @@
       "TechnicalAgent"
     ],
     "agents_skipped": [],
-    "quant_anchor": 42.3654,
+    "quant_anchor": 41.8973,
     "llm_adjusted": true,
-    "weighted_signal": -0.146,
+    "weighted_signal": -0.072,
     "quant_only_mode": false,
-    "prediction_date": "2026-12-22",
-    "target_date": "2026-12-23",
-    "slv_predicted_close": 37.7958,
-    "slv_ci_lower_80": 36.5496,
-    "slv_ci_upper_80": 39.042,
-    "commentary": "Silver closed at $42.23 today and the model nudges the next\u2011day outlook to $42.25, a slight downward bias. Most of the underlying signals point to bearish pressure: a strong dollar, real\u2011rate gains and price staying below key moving averages. However, industrial demand cues and broader macro sentiment still show some upside potential, keeping the picture mixed. Investors should remember that silver prices can swing quickly and any forecast may miss the mark.\n\nGiven the 55% probability of a dip and a wide 80% confidence band ($40.98\u2011$43.75), the market is likely to stay volatile. Stay cautious and consider the broader economic backdrop before making any decisions.",
-    "one_liner": "Silver likely to dip modestly tomorrow, but market remains choppy",
+    "prediction_date": "2026-12-23",
+    "target_date": "2026-12-24",
+    "slv_predicted_close": 37.8438,
+    "slv_ci_lower_80": 36.5977,
+    "slv_ci_upper_80": 39.09,
+    "commentary": "Silver closed at $41.83 and the consensus view points to a slight dip to around $41.85, though the probability is only 55%. The downside signal comes from a strong dollar and the metal trading below key moving averages, while industrial demand and broader risk sentiment offer a modest upside cushion. Because the 80% confidence band stretches from $40.52 to $43.27, the market could swing either way.\n\nInvestors should remember that silver prices are volatile and short\u2011term forecasts can miss the mark. Keep an eye on any sudden moves in the dollar, real interest rates, and industrial activity, as these factors tend to move the metal quickly.\n\nOverall, the outlook is mixed, with a slight bearish tilt, but the wide band suggests caution.",
+    "one_liner": "Silver likely to slip modestly tomorrow, but range remains wide",
     "watch_list": [
-      "Dollar strength and real\u2011rate movements",
-      "Industrial demand indicators like copper and equity trends",
-      "Silver\u2019s position relative to its 50\u2011day moving average"
+      "Dollar index movements",
+      "Industrial demand indicators (copper, manufacturing data)",
+      "Gold\u2011silver ratio trends"
     ]
   },
   "agent_signals": [
@@ -38,21 +38,21 @@
       "predicted_direction": "down",
       "rationale": "Gold/Silver ratio above 20\u2011day avg and silver below 50\u2011day MA suggest bearish pressure on silver.",
       "key_numbers": {
-        "Gold/Silver ratio": 86.0,
-        "Silver 50\u2011day MA deviation": -12.82,
-        "Gold 5\u2011day return": -1.76
+        "Gold/Silver ratio": 86.7,
+        "Silver 50\u2011day MA deviation": -13.83,
+        "Gold 5\u2011day return": -1.46
       },
       "status": "ok",
       "agent": "PreciousMetalsAgent"
     },
     {
-      "signal": -0.65,
-      "confidence": 0.78,
+      "signal": -0.45,
+      "confidence": 0.68,
       "predicted_direction": "down",
       "rationale": "Strong dollar and rising real rates weigh on silver",
       "key_numbers": {
-        "DXY": 106.26,
-        "Real10yr": 2.84
+        "DXY": 106.21,
+        "Real10yr": 2.87
       },
       "status": "ok",
       "agent": "DollarRatesAgent"
@@ -61,11 +61,11 @@
       "signal": 0.6,
       "confidence": 0.75,
       "predicted_direction": "up",
-      "rationale": "Copper and equities are above their moving averages, indicating rising industrial demand for silver.",
+      "rationale": "Strong copper and equity gains indicate rising industrial demand, supporting a bullish outlook for silver.",
       "key_numbers": {
-        "Copper 5-day return": "-0.11%",
-        "S&P 500 5-day return": "+3.33%",
-        "Copper vs 20-day MA": "-1.21%"
+        "Copper 5-day return": "+3.46%",
+        "S&P 500 5-day return": "+5.22%",
+        "Copper/Silver ratio change": "+2.52%"
       },
       "status": "ok",
       "agent": "IndustrialDemandAgent"
@@ -76,22 +76,22 @@
       "predicted_direction": "up",
       "rationale": "Higher breakeven inflation and risk\u2011off sentiment support a bullish move for silver next day.",
       "key_numbers": {
-        "breakeven_inflation": 2.14,
-        "sp500_5d_return": 3.33,
-        "silver_vol": 3.76
+        "10yr_breakeven_inflation": "2.15%",
+        "S&P_5d_return": "+5.22%",
+        "silver_21d_vol": "3.77%"
       },
       "status": "ok",
       "agent": "MacroSentimentAgent"
     },
     {
-      "signal": -0.6,
-      "confidence": 0.7,
+      "signal": -0.45,
+      "confidence": 0.68,
       "predicted_direction": "down",
-      "rationale": "Negative returns, price below all moving averages, and neutral RSI indicate a bearish bias for the next day.",
+      "rationale": "Silver is below all major moving averages and has a negative 1\u2011day return, indicating bearish momentum for the next day.",
       "key_numbers": {
-        "Close": 42.23,
-        "vs 20-day MA": -1.06,
-        "RSI (14)": 49.4
+        "vs 20-day MA": "-3.06%",
+        "1-day return": "-1.92%",
+        "RSI": "47.1"
       },
       "status": "ok",
       "agent": "TechnicalAgent"
@@ -100,8 +100,8 @@
   "rolling_accuracy": {
     "n": 90,
     "directional_accuracy": 0.3889,
-    "MAE": 1.3124,
-    "RMSE": 1.6272,
+    "MAE": 1.3137,
+    "RMSE": 1.6275,
     "ci_80_coverage": 0.7556
   },
   "backtest_metrics": {
@@ -120,6 +120,21 @@
   },
   "history": [
     {
+      "prediction_date": "2026-12-23",
+      "target_date": "2026-12-24",
+      "predicted_close": 41.85,
+      "ci_lower_80": 40.5217,
+      "ci_upper_80": 43.2728,
+      "direction": "down",
+      "direction_prob": 0.55,
+      "quant_only_mode": 0,
+      "actual_close": null,
+      "slv_predicted_close": 37.8438,
+      "slv_ci_lower_80": 36.5977,
+      "slv_ci_upper_80": 39.09,
+      "slv_actual_close": null
+    },
+    {
       "prediction_date": "2026-12-22",
       "target_date": "2026-12-23",
       "predicted_close": 42.25,
@@ -128,11 +143,11 @@
       "direction": "down",
       "direction_prob": 0.55,
       "quant_only_mode": 0,
-      "actual_close": null,
+      "actual_close": 41.834999084472656,
       "slv_predicted_close": 37.7958,
       "slv_ci_lower_80": 36.5496,
       "slv_ci_upper_80": 39.042,
-      "slv_actual_close": null
+      "slv_actual_close": 37.900001525878906
     },
     {
       "prediction_date": "2026-12-19",
@@ -1453,30 +1468,15 @@
       "slv_ci_lower_80": 59.7417,
       "slv_ci_upper_80": 63.7966,
       "slv_actual_close": 62.720001220703125
-    },
-    {
-      "prediction_date": "2026-08-19",
-      "target_date": "2026-08-20",
-      "predicted_close": 67.6814,
-      "ci_lower_80": 65.4762,
-      "ci_upper_80": 69.8866,
-      "direction": "up",
-      "direction_prob": 0.617,
-      "quant_only_mode": 1,
-      "actual_close": 68.40499877929688,
-      "slv_predicted_close": 60.5533,
-      "slv_ci_lower_80": 58.5801,
-      "slv_ci_upper_80": 62.5265,
-      "slv_actual_close": 61.65999984741211
     }
   ],
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-23",
   "run_metadata": {
     "quant_only": false,
     "agents_ok": 5,
     "agents_skipped": 0,
-    "silver_close": 42.22999954223633,
+    "silver_close": 41.834999084472656,
     "slv_close": 37.900001525878906,
-    "elapsed_s": 188.2
+    "elapsed_s": 188.3
   }
 }
