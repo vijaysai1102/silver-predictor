@@ -1,0 +1,31 @@
+name: Notify profile
+
+# Tells the vijaysai1102 profile README to refresh as soon as this project changes.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, unpublished, deleted]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ask the profile to update
+        env:
+          # A fine-grained token with Contents read/write on vijaysai1102/vijaysai1102 only.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_TOKEN" ]; then
+            echo "::notice::PROFILE_DISPATCH_TOKEN is not set, so the profile waits for its next scheduled update."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --retry 3 --max-time 20 \
+            -H "Authorization: Bearer $PROFILE_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -d '{"event_type":"project-updated"}' \
+            https://api.github.com/repos/vijaysai1102/vijaysai1102/dispatches
